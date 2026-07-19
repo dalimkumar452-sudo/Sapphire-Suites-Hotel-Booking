@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reserve - Sapphire Suites</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-circle">S</div>
+            <div class="brand-name">
+                <h1>SAPPHIRE SUITES</h1>
+                <p>PREMIUM STAY</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}">ROOMS</a></li>
+            <li><a th:href="@{/reserve}" class="active">RESERVE</a></li>
+            <li><a th:href="@{/reservations}">RESERVATIONS</a></li>
+            <li><a th:href="@{/manage}">MANAGE</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">Reserve Your Suite</h1>
+        
+        <div class="dashboard-grid">
+            <!-- 1. Search Room Block -->
+            <div class="premium-card">
+                <h2 style="color: var(--gold); font-family: 'Playfair Display'; margin-bottom: 20px;">1. Search Availability</h2>
+                <form th:action="@{/search}" method="POST">
+                    <label style="font-size: 11px; color: var(--text-muted);">CHECK-IN DATE</label>
+                    <input type="date" name="checkIn" class="form-control" th:value="${checkInDate}" required>
+                    
+                    <label style="font-size: 11px; color: var(--text-muted);">CHECK-OUT DATE</label>
+                    <input type="date" name="checkOut" class="form-control" th:value="${checkOutDate}" required>
+                    
+                    <button type="submit" class="btn-primary">Search Rooms</button>
+                </form>
+            </div>
+
+            <!-- 2. Confirm Booking Block (New Fields + Dynamic Price) -->
+            <div class="premium-card">
+                <h2 style="color: var(--gold); font-family: 'Playfair Display'; margin-bottom: 20px;">2. Confirm Booking</h2>
+                <form th:action="@{/book}" method="POST">
+                    
+                    <!-- Hidden inputs to pass dates to backend -->
+                    <input type="hidden" id="hiddenCheckIn" name="checkIn" th:value="${checkInDate}">
+                    <input type="hidden" id="hiddenCheckOut" name="checkOut" th:value="${checkOutDate}">
+
+                    <label style="font-size: 11px; color: var(--text-muted);">FULL NAME</label>
+                    <input type="text" name="guestName" placeholder="Enter full name" class="form-control" required>
+
+                    <!-- New Field: Contact Number -->
+                    <label style="font-size: 11px; color: var(--text-muted);">CONTACT NUMBER</label>
+                    <input type="tel" name="contactDetails" placeholder="e.g. +91 98765 43210" class="form-control" required>
+
+                    <!-- New Field: ID Proof -->
+                    <label style="font-size: 11px; color: var(--text-muted);">ID PROOF (PASSPORT / AADHAAR)</label>
+                    <input type="text" name="idProof" placeholder="Enter ID number" class="form-control" required>
+                    
+                    <label style="font-size: 11px; color: var(--text-muted);">AVAILABLE ROOMS</label>
+                    <!-- data-price অ্যাট্রিবিউট ব্যবহার করা হয়েছে যাতে JS দাম ধরতে পারে -->
+                    <select name="roomId" id="roomSelect" class="form-control" style="background-color: var(--bg-main);" onchange="calculateTotalCost()">
+                        <option value="101" data-price="2000">101 - Single (₹2000/night)</option>
+                        <option value="201" data-price="2400">201 - Double (₹2400/night)</option>
+                        <option value="301" data-price="2800">301 - Deluxe (₹2800/night)</option>
+                    </select>
+
+                    <!-- Dynamic Cost Generator Box -->
+                    <div th:if="${checkInDate != null}" style="background: rgba(250,204,21,0.1); border: 1px solid var(--gold); padding: 15px; border-radius: 6px; text-align: center; margin-bottom: 20px;">
+                        <p style="font-size: 12px; color: var(--text-muted);">ESTIMATED TOTAL COST</p>
+                        <h3 id="displayCost" style="color: var(--gold); font-size: 24px; margin-top: 5px;">₹0</h3>
+                        <p id="displayNights" style="font-size: 10px; color: var(--text-muted); margin-top: 5px;">Ready to book!</p>
+                    </div>
+
+                    <div th:if="${checkInDate == null}" style="text-align: center; margin-bottom: 20px; color: var(--text-muted); font-size: 12px;">
+                        <p>Search availability to generate final bill.</p>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Confirm Reservation</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔴 JavaScript: অটো-বিল ক্যালকুলেটর -->
+    <script>
+        function calculateTotalCost() {
+            const checkIn = document.getElementById('hiddenCheckIn').value;
+            const checkOut = document.getElementById('hiddenCheckOut').value;
+            const roomSelect = document.getElementById('roomSelect');
+            
+            if(checkIn && checkOut && roomSelect) {
+                const date1 = new Date(checkIn);
+                const date2 = new Date(checkOut);
+                
+                // Calculate difference in days
+                const diffTime = Math.abs(date2 - date1);
+                let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === 0) diffDays = 1; // Minimum 1 night
+                
+                // Get Price from selected option
+                const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+                const pricePerNight = selectedOption.getAttribute('data-price');
+                
+                const totalCost = diffDays * pricePerNight;
+                
+                document.getElementById('displayCost').innerText = '₹' + totalCost;
+                document.getElementById('displayNights').innerText = '(For ' + diffDays + ' nights)';
+            }
+        }
+        
+        // Page load হওয়ার সাথে সাথে ক্যালকুলেট করবে
+        window.onload = calculateTotalCost;
+    </script>
+</body>
+</html>

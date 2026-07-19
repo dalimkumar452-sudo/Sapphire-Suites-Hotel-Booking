@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservations - Sapphire Suites</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-circle">S</div>
+            <div class="brand-name">
+                <h1>SAPPHIRE SUITES</h1>
+                <p>PREMIUM STAY</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}">ROOMS</a></li>
+            <li><a th:href="@{/reserve}">RESERVE</a></li>
+            <li><a th:href="@{/reservations}" class="active">RESERVATIONS</a></li>
+            <li><a th:href="@{/manage}">MANAGE</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">All Reservations</h1>
+        
+        <div class="premium-card" style="overflow-x: auto;">
+            <table style="min-width: 1000px;">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Guest Name</th>
+                        <th>Contact</th>
+                        <th>ID Proof</th>
+                        <th>Room</th>
+                        <th>Dates (In - Out)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:if="${#lists.isEmpty(reservations)}">
+                        <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 20px;">No reservations found yet. Please make a booking!</td>
+                    </tr>
+                    
+                    <tr th:each="res : ${reservations}">
+                        <td style="color: white; font-weight: bold;" th:text="${res.bookingId}"></td>
+                        <td style="color: white;" th:text="${res.guestName}"></td>
+                        <td style="color: var(--text-muted); font-size: 11px;" th:text="${res.contactDetails}"></td>
+                        <td style="color: var(--text-muted); font-size: 11px;" th:text="${res.idProof}"></td>
+                        <td style="color: var(--text-muted);" th:text="${res.roomDetails}"></td>
+                        <td style="color: var(--text-muted); font-size: 11px;" th:text="${res.checkIn} + ' to ' + ${res.checkOut}"></td>
+                        <td>
+                            <span style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 4px 10px; border-radius: 12px; font-size: 11px;" th:text="${res.status}"></span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

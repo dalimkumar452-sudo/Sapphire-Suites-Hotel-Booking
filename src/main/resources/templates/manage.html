@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage - Sapphire Suites</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-circle">S</div>
+            <div class="brand-name">
+                <h1>SAPPHIRE SUITES</h1>
+                <p>PREMIUM STAY</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}">ROOMS</a></li>
+            <li><a th:href="@{/reserve}">RESERVE</a></li>
+            <li><a th:href="@{/reservations}">RESERVATIONS</a></li>
+            <li><a th:href="@{/manage}" class="active">MANAGE</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 class="page-title" style="margin-bottom: 10px;">Hotel <span style="font-style: italic;">Dashboard</span></h1>
+            <p style="font-size: 11px; color: var(--text-muted);">Admin controls and active check-ins.</p>
+        </div>
+        
+        <!-- Error Message -->
+        <div th:if="${error != null}" style="background: var(--danger); color: white; padding: 10px; border-radius: 6px; text-align: center; margin-bottom: 20px;" th:text="${error}"></div>
+
+        <div class="dashboard-grid">
+            
+            <!-- Left: Check-In Form -->
+            <div class="premium-card">
+                <h2 style="color: var(--gold); font-family: 'Playfair Display'; margin-bottom: 10px;">Check-In</h2>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 40px;">Mark a reserved room as occupied.</p>
+                
+                <div th:if="${checkInSuccess != null}" style="color: var(--success); font-size: 12px; margin-bottom: 15px;" th:text="${checkInSuccess}"></div>
+
+                <form th:action="@{/manage/checkin}" method="POST" style="margin-top: auto;">
+                    <label style="font-size: 10px; color: var(--gold); text-transform: uppercase;">Enter Booking ID</label>
+                    <input type="text" name="bookingId" placeholder="e.g. #1001" class="form-control" required style="background: rgba(0,0,0,0.2);">
+                    <button type="submit" style="background: transparent; border: 1px solid var(--success); color: var(--success); padding: 12px; width: 100%; border-radius: 6px; cursor: pointer;">Verify & Check-In Guest</button>
+                </form>
+            </div>
+
+            <!-- Right: Check-Out Form OR Bill Receipt -->
+            <div class="premium-card" style="padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+                
+                <!-- 1. Form State (Show when bill is NULL) -->
+                <div th:if="${bill == null}" style="padding: 30px; height: 100%;">
+                    <h2 style="color: var(--gold); font-family: 'Playfair Display'; margin-bottom: 10px;">Check-Out & Bill</h2>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 40px;">Generate final auto-bill and free the room.</p>
+                    <form th:action="@{/manage/checkout}" method="POST" style="margin-top: auto;">
+                        <label style="font-size: 10px; color: var(--gold); text-transform: uppercase;">Enter Booking ID</label>
+                        <input type="text" name="bookingId" placeholder="e.g. #1001" class="form-control" required style="background: rgba(0,0,0,0.2);">
+                        <button type="submit" class="btn-danger" style="padding: 12px;">Generate Bill & Check-Out</button>
+                    </form>
+                </div>
+
+                <!-- 2. Receipt State (Show when bill is generated) -->
+                <div th:if="${bill != null}" style="padding: 20px; background: rgba(0,0,0,0.2); height: 100%;">
+                    <div style="background: rgba(16, 185, 129, 0.2); color: var(--success); padding: 10px; text-align: center; border-radius: 4px; font-size: 12px; margin-bottom: 15px;" th:text="${checkoutSuccess}"></div>
+                    
+                    <div style="background: var(--bg-main); border: 1px solid rgba(255,255,255,0.05); border-radius: 8px;">
+                        <!-- Gold Header -->
+                        <div style="background: var(--gold); padding: 15px; text-align: center; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+                            <h3 style="color: black; font-family: 'Playfair Display'; margin: 0; font-size: 18px;">Sapphire Suites</h3>
+                            <p style="color: rgba(0,0,0,0.7); font-size: 9px; letter-spacing: 2px; margin: 0; text-transform: uppercase; font-weight: bold;">Final Bill</p>
+                        </div>
+                        <!-- Bill Details -->
+                        <div style="padding: 20px; font-size: 12px;">
+                            <div class="receipt-row"><span>Booking ID</span> <span style="font-weight: bold; color: white;" th:text="${bill.bookingId}"></span></div>
+                            <div class="receipt-row"><span>Guest</span> <span style="font-weight: bold; color: white;" th:text="${bill.guestName}"></span></div>
+                            <div class="receipt-row"><span>Room</span> <span style="font-weight: bold; color: white;" th:text="${bill.roomDetails}"></span></div>
+                            <div class="receipt-row"><span>Check-In</span> <span style="font-weight: bold; color: white;" th:text="${bill.checkIn}"></span></div>
+                            <div class="receipt-row"><span>Check-Out</span> <span style="font-weight: bold; color: white;" th:text="${bill.checkOut}"></span></div>
+                            <div class="receipt-row"><span>Nights</span> <span style="font-weight: bold; color: white;" th:text="${nights}"></span></div>
+                            
+                            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;">
+                            
+                            <div class="receipt-row"><span>Rate/night</span> <span style="color: white;" th:text="'₹' + ${rate}"></span></div>
+                            <div class="receipt-row"><span>Room Charge</span> <span style="color: white;" th:text="'₹' + ${roomCharge}"></span></div>
+                            <div class="receipt-row"><span>Tax (10%)</span> <span style="color: white;" th:text="'₹' + ${tax}"></span></div>
+                            
+                            <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;">
+                            
+                            <div class="receipt-row" style="align-items: center;">
+                                <span style="font-size: 14px; font-weight: bold; color: var(--gold);">Total</span> 
+                                <span style="font-size: 18px; font-weight: bold; color: var(--gold);" th:text="'₹' + ${total}"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 15px;">
+                        <a th:href="@{/manage}" style="color: var(--text-muted); font-size: 11px; text-decoration: none;">← Process Another</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>

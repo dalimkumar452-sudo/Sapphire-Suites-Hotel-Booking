@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap');
+
+:root {
+    --bg-main: #060b14;
+    --card-bg: #0f1626;
+    --text-white: #ffffff;
+    --text-muted: #8b95a5;
+    --gold: #facc15;
+    --gold-hover: #eab308;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --success: #10b981;
+    --danger: #dc2626;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: var(--bg-main); color: var(--text-white); font-family: 'Inter', sans-serif; min-height: 100vh; }
+
+/* Navbar Fixed */
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 4rem; border-bottom: 1px solid var(--border-color); background-color: rgba(6, 11, 20, 0.95); position: sticky; top: 0; z-index: 1000; }
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-circle { width: 40px; height: 40px; border: 1px solid var(--gold); color: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; }
+.brand-name h1 { font-family: 'Playfair Display', serif; font-size: 20px; letter-spacing: 2px; text-transform: uppercase; margin: 0; color: white;}
+.brand-name p { font-size: 9px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin: 0;}
+
+.nav-links { display: flex; list-style: none; gap: 10px; margin: 0; }
+.nav-links a { text-decoration: none; color: var(--text-muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; padding: 8px 16px; border-radius: 4px; transition: 0.3s; }
+.nav-links a:hover { color: var(--text-white); }
+.nav-links a.active { background-color: var(--gold); color: #000; }
+
+/* Layouts */
+.container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+.page-title { font-family: 'Playfair Display', serif; font-size: 3rem; text-align: center; margin-bottom: 40px; color: var(--gold); }
+.room-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; }
+
+/* Cards */
+.room-card, .premium-card { background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 30px; display: flex; flex-direction: column; transition: 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+.room-card:hover, .premium-card:hover { border-color: rgba(250, 204, 21, 0.5); box-shadow: 0 10px 30px rgba(250, 204, 21, 0.1); transform: translateY(-5px); }
+.card-type { font-size: 10px; color: var(--gold); text-transform: uppercase; font-weight: 700; letter-spacing: 1px; margin-bottom: 10px; }
+.card-number { font-size: 2.5rem; font-family: 'Playfair Display', serif; margin-bottom: 15px; }
+
+/* Buttons & Inputs */
+.form-control { width: 100%; padding: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); color: white; border-radius: 6px; margin-top: 5px; margin-bottom: 20px; font-family: 'Inter', sans-serif; }
+.form-control:focus { outline: none; border-color: var(--gold); }
+.btn-primary { background: var(--gold); color: black; padding: 15px; width: 100%; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+.btn-primary:hover { background: var(--gold-hover); }
+.btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 15px; width: 100%; border-radius: 6px; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.3s; }
+.btn-outline:hover { background: var(--gold); color: black; }
+.btn-danger { background: var(--danger); color: white; padding: 15px; width: 100%; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; text-transform: uppercase; }
+
+/* Badges & Tables */
+.badge-vacant { border: 1px solid var(--success); color: var(--success); padding: 5px 15px; border-radius: 20px; font-size: 10px; font-weight: bold; text-decoration: none; text-transform: uppercase;}
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { padding: 15px; text-align: left; border-bottom: 1px solid var(--border-color); }
+th { color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
+
+/* Receipt Specific Styles */
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}

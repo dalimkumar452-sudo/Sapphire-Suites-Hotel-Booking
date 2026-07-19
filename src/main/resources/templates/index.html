@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sapphire Suites - Rooms</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-circle">S</div>
+            <div class="brand-name">
+                <h1>SAPPHIRE SUITES</h1>
+                <p>PREMIUM STAY</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a th:href="@{/}" class="active">ROOMS</a></li>
+            <li><a th:href="@{/reserve}">RESERVE</a></li>
+            <li><a th:href="@{/reservations}">RESERVATIONS</a></li>
+            <li><a th:href="@{/manage}">MANAGE</a></li>
+        </ul>
+    </nav>
+
+    <div style="text-align: center; margin: 40px 0;">
+        <p style="font-size: 10px; color: var(--text-muted); letter-spacing: 2px;">ESTABLISHED 2005 · CHANDIGARH, INDIA</p>
+        <h1 style="font-family: 'Playfair Display'; font-size: 3rem; margin: 10px 0;">Where Every Stay Becomes <span style="color: var(--gold); font-style: italic;">a Memory</span></h1>
+    </div>
+
+    <main class="container">
+        <h2 style="font-size: 24px; margin-bottom: 30px;">Room Inventory</h2>
+        <div class="room-grid">
+            
+            <!-- 🔴 ফিক্স: জাভা থেকে আসা রুম লিস্ট এখানে লুপ হচ্ছে -->
+            <div class="room-card" th:each="room : ${rooms}">
+                <div class="card-type" th:text="${room.type}">SINGLE</div>
+                <h2 class="card-number" th:text="${room.number}">101</h2>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 20px;" th:text="${room.amenities}">[Wi-Fi, AC, TV]</p>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 20px;">Max 2 guest(s)</p>
+
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto;">
+                    <div>
+                        <p style="font-size: 10px; color: var(--text-muted);">Per night</p>
+                        <h3 style="color: var(--gold); font-size: 24px; font-weight: bold;" th:text="'₹' + ${room.price}">₹2000</h3>
+                    </div>
+                    <a th:href="@{/reserve}" class="badge-vacant">VACANT</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>
